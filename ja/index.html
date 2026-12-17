@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT 6.3 Astraでバイブコーディングのバグを掴む — 動画分解</title>
+<meta name="description" content="GPT 6.3 Astraのビデオアンダースタンディングと、CokacRecorderで録画したバグをCodexに貼り付けて診断・修正するワークフローの動画分解。">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var d=r.getAttribute('data-theme-default')==='dark';var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'dark':(o?'dark':'light');}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/gpt63-astra-vibe-1217/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/gpt63-astra-vibe-1217/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/gpt63-astra-vibe-1217/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/gpt63-astra-vibe-1217/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/gpt63-astra-vibe-1217/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>動画分解ノート / 2026.12.17</span>
+  <span class="right">
+    <span class="langs">
+      <a class="" href="../">KO</a>
+      <a class="" href="../en/">EN</a>
+      <a class="" href="../zh/">中文</a>
+      <a class="on" href="../ja/">日本語</a>
+    </span>
+    <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+  </span>
+</div></div>
+
+<header class="wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker">ビデオアンダースタンディング · バイブコーディング · CokacRecorder</p>
+      <h1>動画1本で<br>バイブコーディングの<br><em>バグを掴む</em></h1>
+      <p class="lede">GPT 6.3 Astraは画面と音を一緒に読む「ビデオアンダースタンディング」を掲げます。この動画は指で書いた文字の読み取りデモでその能力を示したあと、実際のワークフローを紹介します。バグ症状（カット＆ペースト後に残るゴーストファイル）を画面録画で撮り、Codexに貼り付けてタイムスタンプ付きの診断を受け、修正まで至ります。</p>
+    </div>
+    <dl class="hero-meta"><dt>元動画</dt><dd>비디오언더스탠딩 | 코드깎는 노인<br>「GPT 6.3 아스트라로 바이브코딩 버그를 단숨에 잡는 혁신적인 워크플로우」</dd><dt>公開</dt><dd>2026.12.17 · 再生 66 · 高評価 5（取得時）</dd><dt>登場ツール</dt><dd>ChatGPT Web · Codex デスクトップ · CokacRecorder（macOS）</dd><dt>動画</dt><dd>9:06（546秒）· 1920×1080 60fps</dd></dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">目次</div>
+  <a href="#s1">一行まとめ</a><a href="#s2">理解デモ</a><a href="#s3">なぜ動画か</a><a href="#s4">ゴーストバグ実演</a><a href="#s5">録画→貼り付け</a><a href="#s6">設定ツアー</a><a href="#s7">動画分解</a><a href="#s8">出典・免責</a>
+</aside>
+<main>
+<section id="s1">
+<p class="kicker">01</p>
+<h2>一行まとめ</h2>
+<p>動画の主張は二つ。第一に、GPT 6.3 Astraの<b>ビデオアンダースタンディング</b>はフレームごとに指先の動きを追い、画面と音を合わせて意図を推論します。第二に、それを<b>バイブコーディングのデバッグ</b>に繋げると、「押したら要素が出て消えた」のような時間に依存するバグを、文章やスクリーンショットではなく<b>録画動画1本</b>で説明できます。</p><p>作者はファイル管理アプリ <code>filebox</code> のゴーストバグを <b>CokacRecorder</b> で録音・録画してCodexに貼り付け、Codexが40秒で00:00〜00:32を区間ごとに整理し、その後修正して動作確認する様子を見せます。</p>
+<div class="kpis"><div class="kpi"><span class="v">9:06</span><span class="k">動画の長さ（546秒）</span></div><div class="kpi"><span class="v">3m 11s → 1m 37s</span><span class="k">手書き読み取り 1回目・2回目の処理時間</span></div><div class="kpi"><span class="v">40s</span><span class="k">Codexの動画診断に表示された時間</span></div><div class="kpi"><span class="v">1080p · 15fps</span><span class="k">作者が使う録画設定</span></div></div>
+<div class="chartwrap"><svg viewBox="0 0 1010 168" role="img" aria-label="5ステップのワークフロー：症状を録画、クリップボードへ自動コピー、Codexに貼り付け、タイムスタンプ診断、修正・検証" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="1010" height="168" fill="none"/><rect x="6" y="36" width="182" height="92" rx="4" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="31" cy="60" r="12" fill="var(--accent)"/><text x="31" y="64.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" fill="var(--paper)">1</text><text x="97" y="88" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">症状を</text><text x="97" y="110" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" fill="var(--ink-2)">録画</text><path d="M190 82 H200" stroke="var(--accent)" stroke-width="1.8"/><path d="M204 82 l-6 -4 v8 z" fill="var(--accent)"/><rect x="207" y="36" width="182" height="92" rx="4" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="232" cy="60" r="12" fill="var(--accent)"/><text x="232" y="64.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" fill="var(--paper)">2</text><text x="298" y="88" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">クリップボード</text><text x="298" y="110" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" fill="var(--ink-2)">へ自動コピー</text><path d="M391 82 H401" stroke="var(--accent)" stroke-width="1.8"/><path d="M405 82 l-6 -4 v8 z" fill="var(--accent)"/><rect x="408" y="36" width="182" height="92" rx="4" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="433" cy="60" r="12" fill="var(--accent)"/><text x="433" y="64.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" fill="var(--paper)">3</text><text x="499" y="88" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Codexに</text><text x="499" y="110" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" fill="var(--ink-2)">貼り付け</text><path d="M592 82 H602" stroke="var(--accent)" stroke-width="1.8"/><path d="M606 82 l-6 -4 v8 z" fill="var(--accent)"/><rect x="609" y="36" width="182" height="92" rx="4" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="634" cy="60" r="12" fill="var(--accent)"/><text x="634" y="64.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" fill="var(--paper)">4</text><text x="700" y="88" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">タイムスタンプ</text><text x="700" y="110" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" fill="var(--ink-2)">診断</text><path d="M793 82 H803" stroke="var(--accent)" stroke-width="1.8"/><path d="M807 82 l-6 -4 v8 z" fill="var(--accent)"/><rect x="810" y="36" width="182" height="92" rx="4" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="835" cy="60" r="12" fill="var(--accent)"/><text x="835" y="64.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" fill="var(--paper)">5</text><text x="901" y="88" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">修正・</text><text x="901" y="110" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" fill="var(--ink-2)">検証</text></svg><p class="chartcap">動画が示すループ — 録画、自動コピー、貼り付け、タイムスタンプ診断、修正（制作ワークフローを図示）</p></div>
+</section><section id="s2">
+<p class="kicker">02</p>
+<h2>ビデオアンダースタンディング実演：同じ言葉、2回の読み取り</h2>
+<p>冒頭（0:00〜1:24）で作者は、指で木の表面に文字を書く様子を撮影してChatGPTに添付し、「확인해（確認して）」とだけ送ります。モデルは右手人差し指が木の上を動き、叩く・こする音がすると観察し、文字を書いているようだと答えます。何の文字かと尋ねると、<b>人差し指の先端位置をフレームごとに追跡</b>し、移動軌跡を分析すると述べます。</p><p>1回目の読み取りは3m 11sで<b>「구두 닦는 노인」</b>（靴磨きの老人）。モデル自身が「後ろの『는 노인』は比較的はっきりしているが、前半は画が重なっていて確信が持てない」と述べました。同じ文をゆっくり1文字ずつ書き直した2本目の動画（IMG_0157.MOV）を渡すと、1m 37sで<b>「코드 깎는 노인」</b>（コードを削る老人）と読み取り、軌跡を<b>코 → 드 → 깎 → 는 → 노 → 인</b>と示して、前回の誤読を訂正しました。</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">区分</th><th scope="col">1本目の動画</th><th scope="col">2本目の動画</th></tr></thead><tbody><tr><td>質問</td><td>動画添付＋「확인해」</td><td>IMG_0157.MOV＋「이건 어떤지 확인해봐.」</td></tr><tr><td>読み取り</td><td>「구두 닦는 노인」と推定 — 後半「는 노인」は比較的明瞭、前半は画の重なりで不確実</td><td>「코드 깎는 노인」— 指先の軌跡 코 → 드 → 깎 → 는 → 노 → 인</td></tr><tr><td>画面表示時間</td><td>3m 11s 処理</td><td>1m 37s 処理</td></tr><tr><td>モデル表示</td><td>GPT-6.3 Astra Medium</td><td>GPT-6.3 Astra Medium</td></tr></tbody></table></div>
+
+<div class="chartwrap"><svg viewBox="0 0 920 176" role="img" aria-label="処理時間の比較バー：ChatGPT 1回目 3分11秒、2回目 1分37秒、Codex動画診断 40秒" xmlns="http://www.w3.org/2000/svg"><text x="0" y="50" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="14" fill="var(--ink-2)">ChatGPT 1回目の読み取り</text><rect x="290" y="38" width="420" height="10" fill="var(--track)"/><rect x="290" y="38" width="420.0" height="10" fill="var(--accent)"/><text x="918" y="50" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="var(--ink)">3m 11s</text><text x="0" y="102" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="14" fill="var(--ink-2)">ChatGPT 2回目の読み取り</text><rect x="290" y="90" width="420" height="10" fill="var(--track)"/><rect x="290" y="90" width="213.3" height="10" fill="var(--accent)"/><text x="918" y="102" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="var(--ink)">1m 37s</text><text x="0" y="154" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="14" fill="var(--ink-2)">Codexの動画診断</text><rect x="290" y="142" width="420" height="10" fill="var(--track)"/><rect x="290" y="142" width="88.0" height="10" fill="var(--accent)"/><text x="918" y="154" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="var(--ink)">40s</text></svg><p class="chartcap">画面に表示された処理時間を秒に換算して比較。ネットワーク・モデル・負荷の条件で変わります。</p></div>
+<p class="note">作者はこの機能が「ChatGPT Web、Codexデスクトップ版、APIで使えるように見える」と話しています（1:41〜1:46）。このページでは利用可否を独自に確認していません。</p>
+<figure><img src="../assets/frames/chat.jpg" alt="ChatGPT web response at 1:24 — corrected reading '코드 깎는 노인'" width="1920" height="900"><figcaption><b>1:24</b> ChatGPT Web — 2本目の動画で「코드 깎는 노인」と訂正した応答。画面下部の焼き込み韓国語字幕は切り取っています。</figcaption></figure>
+</section><section id="s3">
+<p class="kicker">03</p>
+<h2>動画が必要な理由：スクリーンショットは静的</h2>
+<p>バイブコーディングで画面の結果をAIに見せる時、通常はスクリーンショットを撮って貼ります。しかしスクリーンショットは一瞬しか写しません。「押したら要素が一瞬出て消えた」のような<b>時間にまたがる状態変化</b>は説明しにくいのです。</p><p>作者はそんな時、症状を動画で録画して渡せば、言葉での説明の代わりに状況そのものを伝えられると言います。下の <code>filebox</code> がその例です。</p>
+<div class="rows"><div><h3>スクリーンショット</h3><p>結果の状態を1つだけ保存。時間の流れ、音、カーソルやキー入力の順序は残らない。</p></div><div><h3>画面録画</h3><p>出現→消滅の遷移、クリック・ドラッグ・スクロール、キー入力、システム音とナレーションを1本に収める。</p></div><div><h3>AIが得るもの</h3><p>フレームごとの軌跡とタイムスタンプ — Codexは「00:12〜00:16にフォーカス変更」と区間で原因を指す。</p></div></div>
+<figure><img src="../assets/frames/filebox.jpg" alt="filebox app showing dim file.mp4 ghost row" width="1920" height="900"><figcaption><b>2:40</b> filebox — 左「내 파일 > data > fol」に薄い file.mp4（2.1 GB）のゴースト、右「내 파일 > data2」に移動済みの file.mp4。下部字幕は切り取り、画面上のコールアウトは動画本来のものです。</figcaption></figure>
+</section><section id="s4">
+<p class="kicker">04</p>
+<h2>ゴーストバグ実演：fileboxのカット＆ペースト</h2>
+<p>作者が制作中のファイル管理アプリ <code>filebox</code> は、2つのパネルの間でカット＆ペーストしてファイルを移動します。通常は <code>file.mp4</code>（2.1 GB）が反対側へ移動します。</p><p>バグはこうです。カット → ペースト直後、移動が完了する前にフォーカスを別の場所へ移すと、<b>元のパネルに薄いゴースト行</b>が残ります。移動は終わっているのに薄い <code>file.mp4</code> が残り、リロードでようやく消えます。</p>
+<ol class="clean"><li>左パネルの <code>file.mp4</code> をカット</li><li>右パネルにペースト</li><li>移動完了前にフォーカスを別の場所へ移す</li><li>元パネルに薄い <code>file.mp4</code> が残り、リロードで消える</li></ol>
+<p>作者はこの操作を <b>CokacRecorder</b> で録画し、マイクで状況を説明します。録画が終わるとファイルは自動でクリップボードに入り、Codexのウィンドウにそのまま貼り付け、モデルを <b>GPT 6.3 Astra</b> にして「확인해」と依頼します。</p>
+<blockquote class="big-quote">ファイル移動中にフォーカスを変更すると、元のパネルにファイルのゴーストが残るバグです。……移動完了後も元パネルに file.mp4 が薄く残っています……リロードするとゴーストが消えます<footer>Codexの応答からの引用（翻訳）· 5:46の画面 · 40秒処理後</footer></blockquote>
+<div class="tablewrap"><table><thead><tr><th scope="col">区間</th><th scope="col">Codexが動画から読み取った内容</th></tr></thead><tbody><tr><td>00:00–00:08</td><td>ファイル移動が正常に完了</td></tr><tr><td>00:12–00:16</td><td>ペースト直後、移動完了前にフォーカスが変更</td></tr><tr><td>00:16–00:30</td><td>移動完了後も元パネルに file.mp4 が薄く残る</td></tr><tr><td>00:32</td><td>リロードでゴーストが消える</td></tr></tbody></table></div>
+<p>Codexは正確な原因にはコード確認が必要と述べ、その後作者が修正を依頼し、修正後の動作が正常であることを確認して終わります（5:47〜5:54）。</p>
+<figure><img src="../assets/frames/codex.jpg" alt="Codex desktop timestamped video diagnosis" width="1920" height="900"><figcaption><b>5:46</b> Codexデスクトップ — CokacRecorderの録画を GPT-6.3 Astra Medium が40秒で区間ごとに診断。</figcaption></figure>
+</section><section id="s5">
+<p class="kicker">05</p>
+<h2>録画から貼り付けまで：macOS標準 vs CokacRecorder</h2>
+<p>macOS標準の画面収録は、⌘⇧5でツールバーを出し → 録画ボタン → メニューバーの停止ボタン → デスクトップにできたファイルを右クリック→コピー → AIのチャットに貼り付け、という手順です。</p><p>作者が紹介する <b>CokacRecorder（코각 레코더）</b> は、ショートカット <b>⌃⌥⌘R</b> を1回押すだけで開始し、同じキーで終了。終了と同時に録画ファイルを<b>クリップボードへ自動コピー</b>します。ダウンロードしたアプリをアプリケーションフォルダへドラッグすればインストール完了で、メニューバーにアイコンが現れます。</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">手順</th><th scope="col">macOS標準の画面収録</th><th scope="col">CokacRecorder</th></tr></thead><tbody><tr><td>開始</td><td>⌘⇧5 → ツールバー → 録画ボタン</td><td>⌃⌥⌘R を1回（メニューバーアイコンのクリックでも可）</td></tr><tr><td>終了</td><td>メニューバーの停止ボタンをクリック</td><td>同じショートカットをもう1回</td></tr><tr><td>AIへ渡す</td><td>デスクトップのファイルを右クリック→コピー→チャットへ貼り付け</td><td>終了と同時にクリップボードへ自動コピー → そのまま貼り付け</td></tr><tr><td>画質設定</td><td>標準機能では設定不可（動画内の説明）</td><td>解像度・フレームレート・コーデックを選択 — 作者は1080p・15fps</td></tr><tr><td>入力の痕跡</td><td>なし</td><td>マウスのクリック・ドラッグ・右クリック・スクロール表示、キー入力表示、システム音・マイク</td></tr><tr><td>自動化</td><td>なし</td><td>ログイン時に自動起動、空き容量10GB未満で自動停止</td></tr></tbody></table></div>
+<p class="note">macOS標準の手順と「画質設定不可」は動画内の作者の説明に基づきます。CokacRecorderはmacOSアプリで、動画説明のリンクは <code>kstost.github.io/CokacRecorder/</code> です。</p>
+<div class="rows">
+<div><h3>1</h3><p>左パネルで file.mp4 をカット → 右パネルへ貼り付け → 移動完了前にフォーカス移動</p></div>
+<div><h3>2</h3><p>マイクで説明しながら録画</p></div>
+<div><h3>3</h3><p>40秒後に 00:00–00:32 の区間診断 → 修正を依頼 → 正常動作を確認</p></div>
+</div>
+</section><section id="s6">
+<p class="kicker">06</p>
+<h2>CokacRecorder 設定ツアー（5:56〜8:29）</h2>
+<p>設定ウィンドウは General・Shortcut・Recording・Storage の4タブ構成です。作者が「重要」と挙げた項目を画面と発言から整理しました。</p>
+<h3>General · Shortcut</h3><div class="tablewrap"><table><thead><tr><th scope="col">項目</th><th scope="col">動画での説明</th></tr></thead><tbody><tr><td>録画後にクリップボードへ自動コピー</td><td>オン/オフ可能 — このアプリの中心的便利機能</td></tr><tr><td>メニューバーに録画時間を表示</td><td>録画中の経過時間をメニューバーに出すか選択</td></tr><tr><td>ログイン時に自動起動</td><td>Mac起動時に自動で起動するか</td></tr><tr><td>ショートカット</td><td>既定は ⌃⌥⌘R、任意の組み合わせに変更可能。他のアプリにフォーカスがあっても動作</td></tr><tr><td>入力監視</td><td>Input Monitoring が許可されている表示</td></tr></tbody></table></div><h3>Recording — 作者の推奨設定</h3><div class="tablewrap"><table><thead><tr><th scope="col">項目</th><th scope="col">画面に表示された値</th></tr></thead><tbody><tr><td>Resolution</td><td>Up to 1920×1080</td></tr><tr><td>Codec</td><td>HEVC (H.265)</td></tr><tr><td>Frame rate</td><td>15 fps</td></tr><tr><td>Show mouse pointer</td><td>オン</td></tr><tr><td>Show mouse and trackpad gestures</td><td>オン — クリックは黄色い円と「클릭」、ドラッグは青い線・ドロップは緑の円、右クリックは黄色、スクロールは紫色と方向表示</td></tr><tr><td>Show keystrokes</td><td>オン — Horizontal position 1/20 (Left)、Vertical position 20/20 (Top)、Text size 22 pt</td></tr><tr><td>オーディオ</td><td>システム音とマイクを一緒に録音（マイクを入れると説明も収録）</td></tr><tr><td>Records / Format</td><td>The display under the mouse pointer / MP4 (HEVC, AAC)</td></tr></tbody></table></div><h3>Storage</h3><div class="tablewrap"><table><thead><tr><th scope="col">項目</th><th scope="col">動画での説明</th></tr></thead><tbody><tr><td>保存場所</td><td>指定可能 — 作者はデスクトップを使用</td></tr><tr><td>フォルダを開く</td><td>⌃⌥⌘F で保存フォルダをFinderで開く</td></tr><tr><td>容量不足で自動停止</td><td>空き容量が10GB未満になると録画を自動停止</td></tr></tbody></table></div>
+<p>作者の理由：動画はAIに処理させるので<b>大きすぎるファイルは得にならない</b>とし、1080p・15fpsに設定しています。キー入力表示は画面を隠さないよう<b>最上部</b>に置き、AIが画面だけでもどのキーを押したか分かるようにします。クリック・ドラッグ・スクロールの表示もAIの操作把握に役立つといいます。</p>
+<figure><img src="../assets/frames/settings-rec.jpg" alt="CokacRecorder Recording settings: 1080p, HEVC, 15 fps" width="1920" height="900"><figcaption><b>6:55</b> Recording タブ — Up to 1920×1080、HEVC (H.265)、15 fps、マウスポインタ・ジェスチャ表示オン。</figcaption></figure>
+<figure><img src="../assets/frames/settings-keys.jpg" alt="CokacRecorder Keystrokes settings: top position, 22 pt" width="1920" height="900"><figcaption><b>7:50</b> Keystrokes — 表示オン、横 1/20 Left、縦 20/20 Top、22 pt。</figcaption></figure>
+<p class="note">設定画面の文言は英語UIのまま、説明は作者の発言を翻訳・要約したものです。このページのためにCokacRecorderを実際にインストール・実行して検証はしていません。</p>
+</section><section id="s7">
+<p class="kicker">07</p>
+<h2>動画の分解</h2>
+<p>制作は画面録画が中心で、冒頭に指で文字を書く実写クリップ、短い3Dタイトルカードが入ります。字幕・黄色いコールアウト・丸囲みは編集時のオーバーレイです。下の数値は rea-video の自動分解結果です。</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">時間</th><th scope="col">割合</th><th scope="col">分類</th><th scope="col">内容</th></tr></thead><tbody><tr><td>529.1 s</td><td>96.96%</td><td>code / template render</td><td>ピクセル統計ではコード/テンプレートレンダーに分類 — 実際は ChatGPT Web、filebox（Chrome）、Codexデスクトップ、CokacRecorder設定などのUI画面録画が大部分</td></tr><tr><td>15.23 s</td><td>2.79%</td><td>3D render</td><td>モーションタイトルカード（「녹화. 정지. 붙V」など）— ピクセル統計基準</td></tr><tr><td>1.37 s</td><td>0.25%</td><td>static hold</td><td>静止画を保持する区間</td></tr></tbody></table></div>
+<p class="small">44ショット、545.7秒、平均12.4秒、信頼度0.674。字幕256行（入場効果：hard in 88 · scale pop 36 · type-on 5 · fade in 3 · slide in 1）、ステッカー5個、カット11・ディゾルブ16・ジャンプ13・ワイプ3。VLM未使用でピクセル統計のみの分類のため信頼度は限定的で、UI画面録画をcode_renderにまとめるため97%を「すべてコード描画」と読むべきではありません。冒頭の手書きクリップは顔なし、手のみです。</p>
+<h3>ナレーション基準の区間</h3>
+<div class="timeline"><div class="tl-row"><span class="tl-time">0:00–1:24</span><span class="tl-title">手書き読み取りデモ</span><span class="tl-desc">木に書いた文字をChatGPTに添付 → 「구두 닦는 노인」と誤読 → ゆっくり書き直した動画 → 「코드 깎는 노인」と訂正</span></div><div class="tl-row"><span class="tl-time">1:24–2:23</span><span class="tl-title">ビデオアンダースタンディング紹介</span><span class="tl-desc">画面＋音の複合分析、ChatGPT Web・Codexデスクトップ・APIで利用可能との説明</span></div><div class="tl-row"><span class="tl-time">2:23–3:45</span><span class="tl-title">スクショの限界とfilebox</span><span class="tl-desc">静止画は時間的状態を伝えられない → fileboxのカット＆ペーストのゴーストバグ紹介</span></div><div class="tl-row"><span class="tl-time">3:45–4:43</span><span class="tl-title">CokacRecorder 紹介・インストール</span><span class="tl-desc">⌃⌥⌘Rで開始・終了、終了時にクリップボードへ自動コピー、アプリケーションフォルダへドラッグ</span></div><div class="tl-row"><span class="tl-time">4:43–5:56</span><span class="tl-title">ゴーストバグ録画 → Codex診断 → 修正</span><span class="tl-desc">マイク説明付き録画、Codexへ貼り付け、40秒後のタイムスタンプ診断、修正後の正常動作を確認</span></div><div class="tl-row"><span class="tl-time">5:56–8:29</span><span class="tl-title">CokacRecorder 設定</span><span class="tl-desc">General・Shortcut・Recording・Storage — 1080p/15fps、マウス・キー入力表示、音声、保存・10GB自動停止</span></div><div class="tl-row"><span class="tl-time">8:29–9:06</span><span class="tl-title">活用と締め</span><span class="tl-desc">動画クリップの準備・記録用途、動画理解能力との相乗効果、登録・高評価のお願い</span></div></div>
+</section><section id="s8">
+<p class="kicker">08</p>
+<h2>出典・免責</h2>
+<p>元動画：<a href='https://youtu.be/JeUdBY3GJNM' target='_blank' rel='noopener'>https://youtu.be/JeUdBY3GJNM</a>（비디오언더스탠딩 | 코드깎는 노인、2026.12.17公開、9:06）。</p><p>言及されたアプリのリンク：<a href='https://kstost.github.io/CokacRecorder/' target='_blank' rel='noopener'>kstost.github.io/CokacRecorder</a>。モデル・サービス名（GPT 6.3 Astra、GPT-6.3 Astra Medium）は動画の画面と発言どおりの表記です。</p><p>本ページは学習目的の非公式な動画分解であり、作者・OpenAIとは無関係です。数値と画面内容は動画内の発言・表示を引用したもので、性能・提供状況・修正の有効性は独自に検証していません。</p><p>フレームは元動画から切り出し、下部の焼き込み字幕帯を切り取った引用画像です。元のmp4は本サイトに置かず、権利者の要請があればフレームを削除します。</p>
+<h3>韓国語の原文字幕</h3>
+<p class="small">動画の韓国語自動字幕を段落単位で整理した原文です。自動字幕は誤認識があるため本文と照らし合わせて読んでください。</p>
+<details class="script"><summary>韓国語の原文字幕</summary><div id="scriptBody"><p>여기 그냥 손가락으로 글씨를 쓰는 모습을 영상으로 촬영했습니다. 뭐라고 쓰고 있는지 여러분도 유심히 한번 보시기 바랍니다. 그리고 이렇게 촬영된 영상을 챗GPT에게 주면서 뭐라고 쓰는 건지 알아내게 해 보는 거죠. 영상 파일을 입력창에 첨부하고 확인해라고만 적어서 보냈습니다. 보내자마자 챗GPT가 영상을 열어서 화면과 소리를 함께 확인해 보겠다고 해서 잠시 기다렸습니다. 그랬더니 오른손 검지로 나무 표면 위에서 움직이는 모습이 보이고 두드리거나 긁히는 소리가 난다고 합니다. 이번엔 이 손가락 움직임이 무엇을 의미하는지 물어봤습니다. 이어서 이건 글씨를 쓰는 것 같다고 하고요. 그래서 그럼 무슨 글자를 쓰는지 직접 파악해 보라고 했더니 원본 영상에서 검지 끝의 위치를 프레임마다 추적해 보겠다고 하고요. 손가락 이동 궤적을 분석해서 쓴 글자가 뭐였는지를 말해 줍니다. 이거를 구두 닦는 노인이라고 쓴 것 같다고 말을 해 주고 있고요. 근데 지금은 움직임이 모호했는지 확신이 없다는 답을 줬는데요.</p><p>좀 더 또박또박 써서 영상을 다시 한번 준비했고요. 앞의 영상과 같은 문구를 이번엔 한 글자씩 천천히 써 봤습니다. 준비된 영상을 다시 줬습니다. 이번에도 영상 파일을 입력창에 그대로 첨부하고요. 이건 어떤지 확인해 보라고만 짧게 적어 보냈습니다. 이번에는 앞에서 추정한 문구에 기대지 않고 획부터 따로 살펴 보겠다고 하고요. 새 영상에서도 검지 끝이 지나간 길을 따라가면서 글자를 다시 읽는 거죠. 영상 내용을 분석하더니 이번엔 올바르게 판단했네요. 이번 GPT 6.3 아스트라는 영상과 그 안의 소리를 이해할 수 있게 된 것이 큰 특징 중 하나인데요. 비디오 언더스탠딩이라는 이름으로 이 기능이 소개되고 있고요. 앞서 보셨듯이 영상을 이루는 화면이나 소리들을 모두 복합적으로 분석해서 상황을 이해해 내는 능력이 뛰어납니다. 현재 챗GPT 웹에서와 코덱스 데스크탑 버전과 API로 사용이 가능한 것으로 보이고요. 이걸 바이브 코딩하는 데에도 좀 활용해 볼 수 있겠다는 생각이 들더군요.</p><p>보통 우리가 바이브 코딩하면서 만드는 화면 결과물에 대해서 AI와 이야기할 때 해당 화면을 캡처해서 주는 방법으로 소통하잖아요. 디자인이 만들어졌다면 그 화면을 캡처해서 보여 주면서 고쳐달라고 해 볼 수 있는 거죠. 근데 아무래도 이미지이다 보니 주로 당연하게도 정적인 상황만을 담을 수밖에 없습니다. 근데 하다 보면 예를 들어 뭐를 눌렀더니 요소가 등장했다가 사라진다더라와 같은 것들을 표현해야 할 일들도 있는데 말이죠. 딱 이런 경우 영상으로 증상을 녹화해서 그걸 주는 방법으로 상황에 대한 설명을 영상으로 대신할 수 있는 거죠. 자, 지금 이거는 제가 만들고 있는 파일 관리 앱인데요. 왼쪽과 오른쪽 두 패널 사이에서 파일을 잘라내서 붙여넣으면 옮겨지는데요. 보통은 이렇게 아무 문제 없이 옮겨집니다. 근데 이렇게 잘라내기를 해서 붙여넣고 특정 작동을 하면 잘라내어진 부분이 사라지지 않고 잔상이 남는 문제가 있습니다. 이거를 고치기 위해서는 이때 이 문제를 일으키는 그 특정 작동이 무엇인지 그리고 그렇게 했을 때 어떤 문제가 생겼는지 이런 거를 AI에게 설명해 줘야겠는데요.</p><p>이럴 때 말로 설명하는 대신에 이 상황을 영상으로 담아서 보여 주면 되는 거죠. 저는 맥을 쓰고 있는데요. 맥에는 화면을 녹화하는 기능이 있습니다. 커맨드 시프트 오 단축키를 누르면 화면 녹화를 시작할 수 있고요. 그러면 화면 아래쪽에 녹화 도구 막대가 나타나는데요. 다만 단축키는 이 막대를 띄우는 데까지이고 막대의 녹화 버튼을 눌러야 실제로 녹화가 시작됩니다. 필요한 장면을 다 담았으면 메뉴 막대에 생긴 정지 버튼을 눌러서 녹화를 끝냅니다. 녹화가 끝나면 녹화한 영상 파일이 바탕 화면에 만들어지고요. 이제 이 파일을 AI에게 주기 위해서 먼저 파일을 오른쪽 클릭해서 복사 버튼을 눌러 클립보드에 담고요. AI 채팅창에서 붙여넣기를 하는 방법으로 사용할 수 있죠. 이런 식으로 해 볼 수 있겠는데요. 근데 녹화하고 파일을 찾고 복사해서 붙여넣는 과정을 매번 거치자니 꽤 번거롭습니다. 그래서 이 과정을 무척이나 간편하게 줄여줄 앱이 있는데요. 코각 레코더라는 앱이고요.</p><p>이 앱은 그냥 녹화가 필요할 때 단축키를 한 번 누르면 시작되고 그리고 녹화 종료를 원할 때 또 단축키를 누르면 종료되고요. 또 녹화가 종료됨과 동시에 그냥 바로 필요한 데에 붙여넣을 수 있도록 녹화된 영상 파일이 자동으로 클립보드로 복사됩니다. 이 앱의 설치는 코각 레코더 홈페이지에서 맥용 파일을 내려받아서 하면 되고요. 설치 파일을 열면 나오는 창에서 앱을 응용 프로그램 폴더로 끌어다 놓으면 설치가 끝나고요. 앱을 실행하면 메뉴 막대 아이콘이 생기고 여기서 바로 녹화를 시작할 수도 있고요. 그냥 여기를 클릭하지 않아도 언제나 어디서든 컨트롤 옵션 커맨드 알 단축키만 누르면 녹화가 시작됩니다. 이 상태에서 단축키를 누르면 화면 위쪽 메뉴 막대에 카메라 모양 아이콘이 이렇게 빨간 동그라미로 바뀌면서 녹화가 시작됩니다. 자, 그럼 앞에서 본 잔상 문제를 이 앱으로 녹화해서 실제로 AI에게 고쳐달라고 해 보겠습니다. 이번 녹화에는 소리도 함께 담겨 있는데요.</p><p>화면을 보여주면서 말로 설명까지 해 두면 AI가 그걸 다 이해할 수 있습니다. &amp;gt;&amp;gt; 자, 지금 여기 파일이 하나 있고 요거를 잘라내기 해서 여기 반대편에다가 붙여넣기를 하면 파일이 이동을 합니다. 자, 그런데 이제 이런 문제가 있습니다. 이 파일을 잘라내기 해서 여기다 붙여넣기를 하고 바로 이 파일이 이동이 완료가 되기도 전에 포커스를 이동을 요 커서 요거를 이동을 하면은 여기 이렇게 잔상이 남는다는 게 있습니다. 파일이 지금 이동을 다 했는데도 불구하고 여기에 남는다라는 문제가 있고 이 상태에서 자, 새로고침 버튼 누르면 그때서야 인제 없어진다는 문제가 있습니다. &amp;gt;&amp;gt; 녹화를 끝낼 때도 시작할 때처럼 컨트롤 옵션 커맨드 알 단축키를 한 번 더 누르면 이렇게 녹화가 종료되고요. 녹화가 종료됨과 동시에 녹화된 영상 파일이 바로 클립보드로 복사됩니다. 이렇게 하고 나서 코덱스에 그냥 붙여넣으면 바로 올라가고요. 모델을 GPT 6.3 아스트라로 해 두고 확인해 보라고 요청을 하면 코덱스가 영상 확인 도구로 녹화된 영상과 소리를 분석합니다.</p><p>그리고는 어떤 내용이었는지를 이렇게 몇 초부터 몇 초 사이에 무슨 일이 있었는지 뭐가 문제였는지를 시간대별로 정리해서 응답합니다. 이렇게 해서 파악했다면 다음으로는 고쳐달라고 하면 되는 것이죠. 그렇게 해서 고쳐진 결과를 확인해 보니 잘 작동되네요. 지금 사용한 이 코각 레코더 앱에는 몇 가지 편의를 위한 설정들이 있는데요. 메뉴 막대 아이콘을 눌러 설정 창을 열어서 설정을 할 수 있고요. 몇 가지 중요한 살펴보면 일단 먼저 일반 탭에서 녹화가 끝날 때 클립보드에 자동으로 복사하는 기능을 켜고 끌 수 있습니다. 그리고 녹화하는 동안 메뉴 막대에 녹화 중인 시간을 보여 줄지 정할 수 있고요. 처음 맥을 켰을 때 자동으로 실행되게 할지도 설정해 둘 수 있습니다. 그리고 중요한 단축키 부분인데요. 기본은 컨트롤 옵션 커맨드 알로 되어 있는데 이거를 원하는 키 조합으로 바꿀 수 있습니다. 이렇게 정해 둔 단축키는 다른 어떤 앱에 포커스가 가 있는 상태에서도 그대로 동작해서 어디서든 바로 코깜 레코더의 기능을 쓸 수 있습니다.</p><p>다음으로 무엇보다 제가 만족하는 기능 중에 하나인데 녹화되는 영상의 품질을 정할 수 있습니다. 이 부분은 맥의 기본 녹화 기능을 사용할 때는 설정할 수 없던 부분인데요. 여기 녹화할 영상의 해상도와 영상 프레임 수를 정할 수 있습니다. 이게 아무래도 AI 가 처리하도록 해야 하는 부분이다 보니 영상이 과하게 커서는 좋을 게 없겠죠. 그래서 저는 이 부분을 1080p 에 초당 15 프레임으로 설정해 두고 씁니다. 또 AI 가 영상을 보고 파악을 할 때 사용자가 어떤 조작을 했는지도 알 수 있어야겠죠. 그래서 마우스로 어떤 조작들을 했지를 영상에 포함시킬 수 있습니다. 예를 들어 클릭하면 노란 동그라미와 함께 클릭이라는 글자가 뜨고 창을 끌면 지나간 길이 파란 선으로 그려지고 놓은 자리에는 초록색으로 드롭이라는 글자가 표시됩니다. 오른쪽 클릭도 같은 노란 표시로 보여 주고 스크롤을 하면 보라색 표시와 함께 방향까지 알려 줍니다. 이런 정보가 영상에 담기면 AI 가 상황을 파악하는데 더욱 도움이 될 수 있죠.</p><p>또 시스템 소리와 마이크도 같이 녹음할 수 있어서 소리가 나는 문제도 영상 하나로 전달할 수 있죠. 마이크를 켜 두면 녹화하면서 하는 설명까지 같이 담을 수 있고요. 그리고 녹화 탭 아래쪽에는 녹화하는 동안 누른 키보드 키를 화면에 글자로 띄워 주는 기능이 있는데요. 이 글자의 위치와 크기도 조절할 수 있습니다. 저는 이 부분은 개인적으로 상단바 부분에 나오게 하는게 화면을 가리지 않고 좋더라고요. 앞에서 본 녹화 영상에서 화면 맨 위쪽에 누른 키가 표시됐던게 바로 이 기능입니다. 영상을 받아서 이해를 해야 하는 AI 입장에서도 화면만 보고 어떤 키를 눌렀는지 바로 알 수 있죠. 실제로 글자 크기를 키우면 녹화 화면에 표시되는 그만큼 크게 나옵니다. 저장 탭에서는 영상을 저장할 위치를 정할 수 있습니다. 이 위치는 컨트롤, 옵션, 커맨드, F 단축키로 언제든지 폴더를 파인더로 열어 볼 수도 있죠. 남은 디스크 공간이 10GB 아래로 내려가면 녹화를 알아서 멈추게 할 수도 있습니다.</p><p>저는 저장 위치를 바탕 화면으로해 두어서 그동안 녹화한 파일들이 바탕 화면에 차곡차곡 쌓여 있습니다. 저는 사실 이 녹화 기능을 이 용도 외에도 상당히 많이 사용합니다. 영상을 만들다 보니 영상 클립을 준비할 때도 자주 사용하고요. 또 그 외 여러 기록 용도로도 많이 사용하는데요. 그냥 언제든 녹화 단축키만 누르면 녹화가 바로 시작이 되고 또 종료도 손쉽게 할 수 있어서 무척이나 편리하게 사용하고 있습니다. 이 기능이 이번 GPT 6.3 아스트라의 영상 이해 능력이 좋아지다 보니 여기서도 또 큰 쓸모가 만들어졌네요. 필요하신 분들께 도움이 되셨으면 좋겠고요. 이번 영상도 도움이 되셨다면 구독과 좋아요, 알람 설정 부탁드립니다. 코드 깎는 노인이었습니다. 감사합니다.</p></div></details>
+</section>
+</main>
+</div>
+</div>
+
+<footer><div class="wrap">
+  <div>元動画：<a href='https://youtu.be/JeUdBY3GJNM' target='_blank' rel='noopener'>비디오언더스탠딩 | 코드깎는 노인</a><br>動画分解：rea-video · 整理：dogebi</div>
+  <div>数値は動画内の発言・画面表示の引用で、独自検証はしていません。<br>2026.12.17 · スナップショット</div>
+</div></footer>
+<script>window.LANG='ja';</script>
+<script src="../assets/theme.js" defer></script>
+</body>
+</html>

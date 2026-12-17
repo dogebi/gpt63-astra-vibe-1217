@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 GPT 6.3 Astra 抓 vibe coding 的 Bug — 视频拆解</title>
+<meta name="description" content="拆解韩国视频：GPT 6.3 Astra 的视频理解能力，以及用 CokacRecorder 录屏、粘贴到 Codex 定位并修复 vibe coding Bug 的工作流。">
+<meta name="theme-color" content="#ebf0ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b22" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var r=document.documentElement;var s=localStorage.getItem('theme');if(s==='light'||s==='dark'){r.dataset.theme=s;return;}var d=r.getAttribute('data-theme-default')==='dark';var o=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'dark':(o?'dark':'light');}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/gpt63-astra-vibe-1217/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/gpt63-astra-vibe-1217/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/gpt63-astra-vibe-1217/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/gpt63-astra-vibe-1217/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/gpt63-astra-vibe-1217/">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>视频拆解笔记 / 2026.12.17</span>
+  <span class="right">
+    <span class="langs">
+      <a class="" href="../">KO</a>
+      <a class="" href="../en/">EN</a>
+      <a class="on" href="../zh/">中文</a>
+      <a class="" href="../ja/">日本語</a>
+    </span>
+    <button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button>
+  </span>
+</div></div>
+
+<header class="wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker">视频理解 · Vibe coding · CokacRecorder</p>
+      <h1>用一段视频<br>抓住 vibe coding 的<br><em>Bug</em></h1>
+      <p class="lede">GPT 6.3 Astra 主打同时理解画面与声音的“视频理解（video understanding）”。视频先用手指写字的 Demo 展示这一能力，再演示真实工作流：录下 Bug 现象（剪切粘贴后残留的“鬼影文件”），粘贴进 Codex，得到带时间戳的诊断并完成修复。</p>
+    </div>
+    <dl class="hero-meta"><dt>原视频</dt><dd>비디오언더스탠딩 | 코드깎는 노인<br>《GPT 6.3 Astra로 바이브코딩 버그를 단숨에 잡는 혁신적인 워크플로우》</dd><dt>发布</dt><dd>2026.12.17 · 播放 66 · 点赞 5（抓取时）</dd><dt>出现工具</dt><dd>ChatGPT 网页 · Codex 桌面版 · CokacRecorder（macOS）</dd><dt>视频</dt><dd>9:06（546 秒）· 1920×1080 60fps</dd></dl>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">目录</div>
+  <a href="#s1">一句话结论</a><a href="#s2">视频理解 Demo</a><a href="#s3">为什么用视频</a><a href="#s4">鬼影 Bug 实录</a><a href="#s5">录制 → 粘贴</a><a href="#s6">设置一览</a><a href="#s7">视频拆解</a><a href="#s8">来源与声明</a>
+</aside>
+<main>
+<section id="s1">
+<p class="kicker">01</p>
+<h2>一句话结论</h2>
+<p>视频提出两点：其一，GPT 6.3 Astra 的<b>视频理解</b>能逐帧追踪指尖位置，并结合画面与声音推断意图；其二，把它用于 <b>vibe coding 调试</b>，就能用<b>一段录屏</b>代替文字或截图，描述“点了一下，元素出现又消失”这类随时间发生的 Bug。</p><p>作者用 <b>CokacRecorder</b> 录下自己文件管理应用 <code>filebox</code> 的鬼影 Bug，粘贴进 Codex；Codex 在 40 秒内按 00:00–00:32 逐段列出原因，随后修复并验证通过。</p>
+<div class="kpis"><div class="kpi"><span class="v">9:06</span><span class="k">视频时长（546 秒）</span></div><div class="kpi"><span class="v">3m 11s → 1m 37s</span><span class="k">两次手写识读的处理时间</span></div><div class="kpi"><span class="v">40s</span><span class="k">Codex 视频诊断显示耗时</span></div><div class="kpi"><span class="v">1080p · 15fps</span><span class="k">作者使用的录屏设置</span></div></div>
+<div class="chartwrap"><svg viewBox="0 0 1010 168" role="img" aria-label="五步工作流：录制现象、自动复制到剪贴板、粘贴到 Codex、时间戳诊断、修复并验证" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="1010" height="168" fill="none"/><rect x="6" y="36" width="182" height="92" rx="4" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="31" cy="60" r="12" fill="var(--accent)"/><text x="31" y="64.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" fill="var(--paper)">1</text><text x="97" y="88" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">录制</text><text x="97" y="110" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" fill="var(--ink-2)">现象</text><path d="M190 82 H200" stroke="var(--accent)" stroke-width="1.8"/><path d="M204 82 l-6 -4 v8 z" fill="var(--accent)"/><rect x="207" y="36" width="182" height="92" rx="4" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="232" cy="60" r="12" fill="var(--accent)"/><text x="232" y="64.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" fill="var(--paper)">2</text><text x="298" y="88" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">自动复制</text><text x="298" y="110" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" fill="var(--ink-2)">到剪贴板</text><path d="M391 82 H401" stroke="var(--accent)" stroke-width="1.8"/><path d="M405 82 l-6 -4 v8 z" fill="var(--accent)"/><rect x="408" y="36" width="182" height="92" rx="4" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="433" cy="60" r="12" fill="var(--accent)"/><text x="433" y="64.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" fill="var(--paper)">3</text><text x="499" y="88" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">粘贴到</text><text x="499" y="110" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" fill="var(--ink-2)">Codex</text><path d="M592 82 H602" stroke="var(--accent)" stroke-width="1.8"/><path d="M606 82 l-6 -4 v8 z" fill="var(--accent)"/><rect x="609" y="36" width="182" height="92" rx="4" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="634" cy="60" r="12" fill="var(--accent)"/><text x="634" y="64.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" fill="var(--paper)">4</text><text x="700" y="88" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">时间戳</text><text x="700" y="110" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" fill="var(--ink-2)">诊断</text><path d="M793 82 H803" stroke="var(--accent)" stroke-width="1.8"/><path d="M807 82 l-6 -4 v8 z" fill="var(--accent)"/><rect x="810" y="36" width="182" height="92" rx="4" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/><circle cx="835" cy="60" r="12" fill="var(--accent)"/><text x="835" y="64.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" fill="var(--paper)">5</text><text x="901" y="88" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="var(--ink)">修复并</text><text x="901" y="110" text-anchor="middle" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="15" fill="var(--ink-2)">验证</text></svg><p class="chartcap">视频展示的闭环 — 录制、自动复制、粘贴、时间戳诊断、修复验证（根据流程重绘的示意图）</p></div>
+</section><section id="s2">
+<p class="kicker">02</p>
+<h2>视频理解 Demo：同一句话，两次识读</h2>
+<p>开头（0:00–1:24）作者拍下手指在木面上写字的画面，附给 ChatGPT，只写“확인해”（看看）。模型指出右手食指在木面上移动，有敲击或刮擦声，之后判断像是在写字；被问写了什么字时，它说会<b>逐帧追踪指尖位置</b>、分析移动轨迹。</p><p>第一次识读耗时 3m 11s，答案为<b>“구두 닦는 노인”</b>（擦皮鞋的老人）；模型自己说明后面的“는 노인”较清晰，但前部笔画重叠，无法确定。作者把同一句慢慢逐字重写后上传第二段视频（IMG_0157.MOV），模型 1m 37s 后读成<b>“코드 깎는 노인”</b>，轨迹为 <b>코 → 드 → 깎 → 는 → 노 → 인</b>，并纠正了上一次的误读。</p>
+<div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col">第一段视频</th><th scope="col">第二段视频</th></tr></thead><tbody><tr><td>提问</td><td>附件 + “확인해”</td><td>IMG_0157.MOV + “이건 어떤지 확인해봐.”</td></tr><tr><td>识读</td><td>推测为“구두 닦는 노인” — 末尾“는 노인”较清晰，前部笔画重叠，不确定</td><td>“코드 깎는 노인” — 指尖轨迹 코 → 드 → 깎 → 는 → 노 → 인</td></tr><tr><td>画面耗时</td><td>처리 3m 11s</td><td>처리 1m 37s</td></tr><tr><td>模型标识</td><td>GPT-6.3 Astra Medium</td><td>GPT-6.3 Astra Medium</td></tr></tbody></table></div>
+
+<div class="chartwrap"><svg viewBox="0 0 920 176" role="img" aria-label="处理时间对比条形图：ChatGPT 第一次 3 分 11 秒，第二次 1 分 37 秒，Codex 视频诊断 40 秒" xmlns="http://www.w3.org/2000/svg"><text x="0" y="50" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="14" fill="var(--ink-2)">ChatGPT 第一次识读</text><rect x="290" y="38" width="420" height="10" fill="var(--track)"/><rect x="290" y="38" width="420.0" height="10" fill="var(--accent)"/><text x="918" y="50" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="var(--ink)">3m 11s</text><text x="0" y="102" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="14" fill="var(--ink-2)">ChatGPT 第二次识读</text><rect x="290" y="90" width="420" height="10" fill="var(--track)"/><rect x="290" y="90" width="213.3" height="10" fill="var(--accent)"/><text x="918" y="102" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="var(--ink)">1m 37s</text><text x="0" y="154" font-family="system-ui,'Malgun Gothic',sans-serif" font-size="14" fill="var(--ink-2)">Codex 视频诊断</text><rect x="290" y="142" width="420" height="10" fill="var(--track)"/><rect x="290" y="142" width="88.0" height="10" fill="var(--accent)"/><text x="918" y="154" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="var(--ink)">40s</text></svg><p class="chartcap">把画面显示的处理时间换算成秒比较。网络、模型与负载条件不同会变化。</p></div>
+<p class="note">作者称该功能“似乎可在 ChatGPT 网页、Codex 桌面版和 API 中使用”（1:41–1:46）。本页未独立核实这一可用性说法。</p>
+<figure><img src="../assets/frames/chat.jpg" alt="ChatGPT web response at 1:24 — corrected reading '코드 깎는 노인'" width="1920" height="900"><figcaption><b>1:24</b> ChatGPT 网页 — 第二段视频的更正回复。底部烧录的韩文字幕带已裁掉。</figcaption></figure>
+</section><section id="s3">
+<p class="kicker">03</p>
+<h2>为什么需要视频：截图是静态的</h2>
+<p>在 vibe coding 中向 AI 描述界面时，通常截图粘贴。但截图只保留一个瞬间；“按了某个东西后元素出现又消失”这类<b>随时间变化的状态</b>很难说明。</p><p>作者说这时把现象录成视频，就能用视频本身代替口头描述。下面的 <code>filebox</code> 就是例子。</p>
+<div class="rows"><div><h3>截图</h3><p>只能留下一个结果状态，没有时间顺序、声音、光标与按键过程。</p></div><div><h3>录屏视频</h3><p>同时记录“出现→消失”的过渡、点击·拖拽·滚动、按键、系统声音与旁白。</p></div><div><h3>AI 获得什么</h3><p>逐帧轨迹与时间戳 — Codex 能指出“00:12–00:16 焦点被切换”这类区间原因。</p></div></div>
+<figure><img src="../assets/frames/filebox.jpg" alt="filebox app showing dim file.mp4 ghost row" width="1920" height="900"><figcaption><b>2:40</b> filebox — 左侧“내 파일 > data > fol”残留灰淡的 file.mp4（2.1 GB），右侧“내 파일 > data2”是已移动的 file.mp4。底部字幕已裁掉；画面上的标注是该视频自带的。</figcaption></figure>
+</section><section id="s4">
+<p class="kicker">04</p>
+<h2>鬼影 Bug 实录：filebox 的剪切·粘贴</h2>
+<p>作者正在做的文件管理应用 <code>filebox</code> 通过剪切、粘贴在两个面板间移动文件。<code>file.mp4</code>（2.1 GB）正常会移动到另一侧。</p><p>Bug 出现在：剪切 → 粘贴后，文件移动尚未完成的瞬间把焦点移到别处，<b>原面板会残留灰淡的鬼影行</b>。文件已经移动完成，但发灰的 <code>file.mp4</code> 仍在，刷新后才会消失。</p>
+<ol class="clean"><li>在左侧面板剪切 <code>file.mp4</code></li><li>粘贴到右侧面板</li><li>在移动完成前把焦点移到别处</li><li>原面板残留灰淡的 <code>file.mp4</code>，刷新后才消失</li></ol>
+<p>作者用 <b>CokacRecorder</b> 录下操作，并通过麦克风同步讲解。录制结束，文件自动复制到剪贴板；他直接粘贴到 Codex 窗口，把模型设为 <b>GPT 6.3 Astra</b>，只输入“확인해”请求查看。</p>
+<blockquote class="big-quote">这是一个在文件移动过程中切换焦点、导致原面板残留文件鬼影的 Bug。……移动完成后，file.mp4 仍灰淡地留在原面板……刷新后鬼影消失<footer>引自 Codex 回复（翻译）· 5:46 画面 · 处理 40 秒后</footer></blockquote>
+<div class="tablewrap"><table><thead><tr><th scope="col">时间区间</th><th scope="col">Codex 从视频中读到的内容</th></tr></thead><tbody><tr><td>00:00–00:08</td><td>文件正常移动完成</td></tr><tr><td>00:12–00:16</td><td>粘贴后、移动完成前焦点发生变化</td></tr><tr><td>00:16–00:30</td><td>移动完成后原面板仍灰淡地残留 file.mp4</td></tr><tr><td>00:32</td><td>刷新后鬼影消失</td></tr></tbody></table></div>
+<p>Codex 表示需要检查代码确认确切原因；随后作者让它修复，并展示了修复后正常工作的结果（5:47–5:54）。</p>
+<figure><img src="../assets/frames/codex.jpg" alt="Codex desktop timestamped video diagnosis" width="1920" height="900"><figcaption><b>5:46</b> Codex 桌面版 — GPT-6.3 Astra Medium 用 40 秒给出 CokacRecorder 录制视频的分段诊断。</figcaption></figure>
+</section><section id="s5">
+<p class="kicker">05</p>
+<h2>从录制到粘贴：macOS 自带录屏 vs CokacRecorder</h2>
+<p>macOS 自带录屏要按 ⌘⇧5 调出工具条 → 点录制 → 在菜单栏点停止 → 到桌面找文件 → 右键“复制” → 再粘贴到 AI 聊天框。</p><p>作者介绍的 <b>CokacRecorder（코각 레코더）</b> 用一个快捷键 <b>⌃⌥⌘R</b> 开始，再按一次结束，结束时录制的视频<b>自动复制到剪贴板</b>。把下载的应用拖进“应用程序”文件夹即可安装，菜单栏会出现图标。</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">步骤</th><th scope="col">macOS 自带录屏</th><th scope="col">CokacRecorder</th></tr></thead><tbody><tr><td>开始</td><td>⌘⇧5 → 工具条 → 录制按钮</td><td>按一次 ⌃⌥⌘R（也可点菜单栏图标）</td></tr><tr><td>结束</td><td>点菜单栏停止按钮</td><td>再按同一快捷键</td></tr><tr><td>传给 AI</td><td>右键桌面文件 → 复制 → 粘贴到聊天框</td><td>结束时自动复制到剪贴板 → 直接粘贴</td></tr><tr><td>画质设置</td><td>自带功能中无法设置（视频所述）</td><td>分辨率、帧率、编码可选 — 作者用 1080p · 15fps</td></tr><tr><td>操作痕迹</td><td>无</td><td>鼠标点击·拖拽·右键·滚动叠加，按键显示，系统声音与麦克风</td></tr><tr><td>自动化</td><td>无</td><td>登录时自动启动，剩余磁盘低于 10GB 自动停止</td></tr></tbody></table></div>
+<p class="note">macOS 自带录屏步骤与“无法设置画质”是视频中作者的说法。CokacRecorder 是 macOS 应用，简介链接为 <code>kstost.github.io/CokacRecorder/</code>。</p>
+<div class="rows">
+<div><h3>1</h3><p>左侧剪切 file.mp4 → 粘贴到右侧 → 移动完成前切换焦点</p></div>
+<div><h3>2</h3><p>边用麦克风讲解边录制</p></div>
+<div><h3>3</h3><p>40 秒后按 00:00–00:32 分段诊断 → 请求修复 → 确认正常工作</p></div>
+</div>
+</section><section id="s6">
+<p class="kicker">06</p>
+<h2>CokacRecorder 设置一览（5:56–8:29）</h2>
+<p>设置窗口有 General、Shortcut、Recording、Storage 四个标签。下面按作者强调的项目，从画面和讲解中整理。</p>
+<h3>General · Shortcut</h3><div class="tablewrap"><table><thead><tr><th scope="col">项目</th><th scope="col">视频说明</th></tr></thead><tbody><tr><td>录制后自动复制到剪贴板</td><td>可开关 — 这个应用的核心便利</td></tr><tr><td>菜单栏显示录制时间</td><td>录制时是否在菜单栏显示已用时间</td></tr><tr><td>登录时自动启动</td><td>开机后是否自动运行</td></tr><tr><td>快捷键</td><td>默认 ⌃⌥⌘R，可改为任意组合；其他应用获得焦点时也生效</td></tr><tr><td>输入监控</td><td>窗口显示 Input Monitoring 已允许</td></tr></tbody></table></div><h3>Recording — 作者的推荐设置</h3><div class="tablewrap"><table><thead><tr><th scope="col">项目</th><th scope="col">画面显示的值</th></tr></thead><tbody><tr><td>Resolution</td><td>Up to 1920×1080</td></tr><tr><td>Codec</td><td>HEVC (H.265)</td></tr><tr><td>Frame rate</td><td>15 fps</td></tr><tr><td>Show mouse pointer</td><td>开</td></tr><tr><td>Show mouse and trackpad gestures</td><td>开 — 点击黄色圆点+“클릭”，拖拽蓝色轨迹、放下绿色圆点，右键黄色标记，滚动紫色标记并显示方向</td></tr><tr><td>Show keystrokes</td><td>开 — Horizontal position 1/20 (Left)，Vertical position 20/20 (Top)，Text size 22 pt</td></tr><tr><td>音频</td><td>系统声音与麦克风一起录（开麦克风可同步讲解）</td></tr><tr><td>Records / Format</td><td>The display under the mouse pointer / MP4 (HEVC, AAC)</td></tr></tbody></table></div><h3>Storage</h3><div class="tablewrap"><table><thead><tr><th scope="col">项目</th><th scope="col">视频说明</th></tr></thead><tbody><tr><td>保存位置</td><td>可指定 — 作者用桌面</td></tr><tr><td>打开文件夹</td><td>⌃⌥⌘F 在 Finder 中打开保存文件夹</td></tr><tr><td>磁盘不足自动停止</td><td>剩余空间低于 10GB 时自动停止录制</td></tr></tbody></table></div>
+<p>作者的理由：视频要交给 AI 处理，<b>文件过大没有好处</b>，所以设为 1080p、15fps。按键显示放在<b>屏幕最上方</b>，既不遮挡画面，也让 AI 只看画面就知道按了什么键。点击、拖拽、滚动标记同样有助于 AI 理解操作。</p>
+<figure><img src="../assets/frames/settings-rec.jpg" alt="CokacRecorder Recording settings: 1080p, HEVC, 15 fps" width="1920" height="900"><figcaption><b>6:55</b> Recording 标签 — Up to 1920×1080、HEVC (H.265)、15 fps，鼠标指针与手势显示开启。</figcaption></figure>
+<figure><img src="../assets/frames/settings-keys.jpg" alt="CokacRecorder Keystrokes settings: top position, 22 pt" width="1920" height="900"><figcaption><b>7:50</b> Keystrokes — 显示开启，横向 1/20 Left，纵向 20/20 Top，22 pt。</figcaption></figure>
+<p class="note">设置界面英文照录，说明由作者讲解翻译整理。本页没有安装或运行 CokacRecorder 进行验证。</p>
+</section><section id="s7">
+<p class="kicker">07</p>
+<h2>视频拆解</h2>
+<p>制作方式以录屏为主，开头有手指写字的实拍片段和一段 3D 标题卡。字幕、黄色标注与圈选高亮为后期叠加。下方数据来自 rea-video 自动拆解。</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">时长</th><th scope="col">占比</th><th scope="col">分类</th><th scope="col">内容</th></tr></thead><tbody><tr><td>529.1 s</td><td>96.96%</td><td>code / template render</td><td>像素统计归类为代码/模板渲染 — 实际大部分是 UI 录屏：ChatGPT 网页、filebox（Chrome）、Codex 桌面版、CokacRecorder 设置</td></tr><tr><td>15.23 s</td><td>2.79%</td><td>3D render</td><td>动态标题卡（“녹화. 정지. 붙V”等）— 像素统计口径</td></tr><tr><td>1.37 s</td><td>0.25%</td><td>static hold</td><td>静止画面停留</td></tr></tbody></table></div>
+<p class="small">共 44 个镜头，545.7 秒，平均 12.4 秒，置信度 0.674。字幕 256 行（入场效果：hard in 88 · scale pop 36 · type-on 5 · fade in 3 · slide in 1），贴纸 5 个；切 11 · 叠化 16 · 跳切 13 · 划变 3。未用 VLM，仅按像素统计分类，置信度有限；分类器会把 UI 录屏归入 code_render，所以 97% 并不等于全部是代码绘制的画面。开场手写片段只露手、不露脸。</p>
+<h3>按旁白划分的段落</h3>
+<div class="timeline"><div class="tl-row"><span class="tl-time">0:00–1:24</span><span class="tl-title">手写识读 Demo</span><span class="tl-desc">把木面写字视频附给 ChatGPT → 误读“구두 닦는 노인” → 重录慢写视频 → 更正为“코드 깎는 노인”</span></div><div class="tl-row"><span class="tl-time">1:24–2:23</span><span class="tl-title">视频理解功能介绍</span><span class="tl-desc">画面+声音综合分析；称可在 ChatGPT 网页、Codex 桌面版与 API 使用</span></div><div class="tl-row"><span class="tl-time">2:23–3:45</span><span class="tl-title">截图的局限与 filebox</span><span class="tl-desc">静态图无法表达时间状态 → 引出 filebox 剪切粘贴鬼影 Bug</span></div><div class="tl-row"><span class="tl-time">3:45–4:43</span><span class="tl-title">CokacRecorder 介绍与安装</span><span class="tl-desc">⌃⌥⌘R 开始/结束、结束即复制到剪贴板、拖进应用程序文件夹安装</span></div><div class="tl-row"><span class="tl-time">4:43–5:56</span><span class="tl-title">录制鬼影 Bug → Codex 诊断 → 修复</span><span class="tl-desc">带麦克风讲解录制、粘贴到 Codex、40 秒分段诊断、修复后验证正常</span></div><div class="tl-row"><span class="tl-time">5:56–8:29</span><span class="tl-title">CokacRecorder 设置</span><span class="tl-desc">General·Shortcut·Recording·Storage — 1080p/15fps、鼠标与按键显示、音频、10GB 自动停止</span></div><div class="tl-row"><span class="tl-time">8:29–9:06</span><span class="tl-title">用途与结尾</span><span class="tl-desc">准备视频片段、日常记录、与视频理解能力的结合，请求订阅点赞</span></div></div>
+</section><section id="s8">
+<p class="kicker">08</p>
+<h2>来源与声明</h2>
+<p>原视频：<a href='https://youtu.be/JeUdBY3GJNM' target='_blank' rel='noopener'>https://youtu.be/JeUdBY3GJNM</a>（비디오언더스탠딩 | 코드깎는 노인，2026.12.17 发布，9:06）。</p><p>提到的应用链接：<a href='https://kstost.github.io/CokacRecorder/' target='_blank' rel='noopener'>kstost.github.io/CokacRecorder</a>。模型与服务名称（GPT 6.3 Astra、GPT-6.3 Astra Medium）沿用视频画面与旁白的写法。</p><p>本页是非官方学习用拆解，与作者及 OpenAI 无关。数字和画面内容引自视频；性能、可用性与修复是否有效未独立验证。</p><p>画面为从原视频截取的引用帧，已裁掉底部烧录字幕。原 mp4 不在本站托管；权利人提出要求会立即移除。</p>
+<h3>韩语原文字幕</h3>
+<p class="small">视频韩语自动字幕按段落整理，自动字幕可能有误听，请与正文对照阅读。</p>
+<details class="script"><summary>韩语原文字幕</summary><div id="scriptBody"><p>여기 그냥 손가락으로 글씨를 쓰는 모습을 영상으로 촬영했습니다. 뭐라고 쓰고 있는지 여러분도 유심히 한번 보시기 바랍니다. 그리고 이렇게 촬영된 영상을 챗GPT에게 주면서 뭐라고 쓰는 건지 알아내게 해 보는 거죠. 영상 파일을 입력창에 첨부하고 확인해라고만 적어서 보냈습니다. 보내자마자 챗GPT가 영상을 열어서 화면과 소리를 함께 확인해 보겠다고 해서 잠시 기다렸습니다. 그랬더니 오른손 검지로 나무 표면 위에서 움직이는 모습이 보이고 두드리거나 긁히는 소리가 난다고 합니다. 이번엔 이 손가락 움직임이 무엇을 의미하는지 물어봤습니다. 이어서 이건 글씨를 쓰는 것 같다고 하고요. 그래서 그럼 무슨 글자를 쓰는지 직접 파악해 보라고 했더니 원본 영상에서 검지 끝의 위치를 프레임마다 추적해 보겠다고 하고요. 손가락 이동 궤적을 분석해서 쓴 글자가 뭐였는지를 말해 줍니다. 이거를 구두 닦는 노인이라고 쓴 것 같다고 말을 해 주고 있고요. 근데 지금은 움직임이 모호했는지 확신이 없다는 답을 줬는데요.</p><p>좀 더 또박또박 써서 영상을 다시 한번 준비했고요. 앞의 영상과 같은 문구를 이번엔 한 글자씩 천천히 써 봤습니다. 준비된 영상을 다시 줬습니다. 이번에도 영상 파일을 입력창에 그대로 첨부하고요. 이건 어떤지 확인해 보라고만 짧게 적어 보냈습니다. 이번에는 앞에서 추정한 문구에 기대지 않고 획부터 따로 살펴 보겠다고 하고요. 새 영상에서도 검지 끝이 지나간 길을 따라가면서 글자를 다시 읽는 거죠. 영상 내용을 분석하더니 이번엔 올바르게 판단했네요. 이번 GPT 6.3 아스트라는 영상과 그 안의 소리를 이해할 수 있게 된 것이 큰 특징 중 하나인데요. 비디오 언더스탠딩이라는 이름으로 이 기능이 소개되고 있고요. 앞서 보셨듯이 영상을 이루는 화면이나 소리들을 모두 복합적으로 분석해서 상황을 이해해 내는 능력이 뛰어납니다. 현재 챗GPT 웹에서와 코덱스 데스크탑 버전과 API로 사용이 가능한 것으로 보이고요. 이걸 바이브 코딩하는 데에도 좀 활용해 볼 수 있겠다는 생각이 들더군요.</p><p>보통 우리가 바이브 코딩하면서 만드는 화면 결과물에 대해서 AI와 이야기할 때 해당 화면을 캡처해서 주는 방법으로 소통하잖아요. 디자인이 만들어졌다면 그 화면을 캡처해서 보여 주면서 고쳐달라고 해 볼 수 있는 거죠. 근데 아무래도 이미지이다 보니 주로 당연하게도 정적인 상황만을 담을 수밖에 없습니다. 근데 하다 보면 예를 들어 뭐를 눌렀더니 요소가 등장했다가 사라진다더라와 같은 것들을 표현해야 할 일들도 있는데 말이죠. 딱 이런 경우 영상으로 증상을 녹화해서 그걸 주는 방법으로 상황에 대한 설명을 영상으로 대신할 수 있는 거죠. 자, 지금 이거는 제가 만들고 있는 파일 관리 앱인데요. 왼쪽과 오른쪽 두 패널 사이에서 파일을 잘라내서 붙여넣으면 옮겨지는데요. 보통은 이렇게 아무 문제 없이 옮겨집니다. 근데 이렇게 잘라내기를 해서 붙여넣고 특정 작동을 하면 잘라내어진 부분이 사라지지 않고 잔상이 남는 문제가 있습니다. 이거를 고치기 위해서는 이때 이 문제를 일으키는 그 특정 작동이 무엇인지 그리고 그렇게 했을 때 어떤 문제가 생겼는지 이런 거를 AI에게 설명해 줘야겠는데요.</p><p>이럴 때 말로 설명하는 대신에 이 상황을 영상으로 담아서 보여 주면 되는 거죠. 저는 맥을 쓰고 있는데요. 맥에는 화면을 녹화하는 기능이 있습니다. 커맨드 시프트 오 단축키를 누르면 화면 녹화를 시작할 수 있고요. 그러면 화면 아래쪽에 녹화 도구 막대가 나타나는데요. 다만 단축키는 이 막대를 띄우는 데까지이고 막대의 녹화 버튼을 눌러야 실제로 녹화가 시작됩니다. 필요한 장면을 다 담았으면 메뉴 막대에 생긴 정지 버튼을 눌러서 녹화를 끝냅니다. 녹화가 끝나면 녹화한 영상 파일이 바탕 화면에 만들어지고요. 이제 이 파일을 AI에게 주기 위해서 먼저 파일을 오른쪽 클릭해서 복사 버튼을 눌러 클립보드에 담고요. AI 채팅창에서 붙여넣기를 하는 방법으로 사용할 수 있죠. 이런 식으로 해 볼 수 있겠는데요. 근데 녹화하고 파일을 찾고 복사해서 붙여넣는 과정을 매번 거치자니 꽤 번거롭습니다. 그래서 이 과정을 무척이나 간편하게 줄여줄 앱이 있는데요. 코각 레코더라는 앱이고요.</p><p>이 앱은 그냥 녹화가 필요할 때 단축키를 한 번 누르면 시작되고 그리고 녹화 종료를 원할 때 또 단축키를 누르면 종료되고요. 또 녹화가 종료됨과 동시에 그냥 바로 필요한 데에 붙여넣을 수 있도록 녹화된 영상 파일이 자동으로 클립보드로 복사됩니다. 이 앱의 설치는 코각 레코더 홈페이지에서 맥용 파일을 내려받아서 하면 되고요. 설치 파일을 열면 나오는 창에서 앱을 응용 프로그램 폴더로 끌어다 놓으면 설치가 끝나고요. 앱을 실행하면 메뉴 막대 아이콘이 생기고 여기서 바로 녹화를 시작할 수도 있고요. 그냥 여기를 클릭하지 않아도 언제나 어디서든 컨트롤 옵션 커맨드 알 단축키만 누르면 녹화가 시작됩니다. 이 상태에서 단축키를 누르면 화면 위쪽 메뉴 막대에 카메라 모양 아이콘이 이렇게 빨간 동그라미로 바뀌면서 녹화가 시작됩니다. 자, 그럼 앞에서 본 잔상 문제를 이 앱으로 녹화해서 실제로 AI에게 고쳐달라고 해 보겠습니다. 이번 녹화에는 소리도 함께 담겨 있는데요.</p><p>화면을 보여주면서 말로 설명까지 해 두면 AI가 그걸 다 이해할 수 있습니다. &amp;gt;&amp;gt; 자, 지금 여기 파일이 하나 있고 요거를 잘라내기 해서 여기 반대편에다가 붙여넣기를 하면 파일이 이동을 합니다. 자, 그런데 이제 이런 문제가 있습니다. 이 파일을 잘라내기 해서 여기다 붙여넣기를 하고 바로 이 파일이 이동이 완료가 되기도 전에 포커스를 이동을 요 커서 요거를 이동을 하면은 여기 이렇게 잔상이 남는다는 게 있습니다. 파일이 지금 이동을 다 했는데도 불구하고 여기에 남는다라는 문제가 있고 이 상태에서 자, 새로고침 버튼 누르면 그때서야 인제 없어진다는 문제가 있습니다. &amp;gt;&amp;gt; 녹화를 끝낼 때도 시작할 때처럼 컨트롤 옵션 커맨드 알 단축키를 한 번 더 누르면 이렇게 녹화가 종료되고요. 녹화가 종료됨과 동시에 녹화된 영상 파일이 바로 클립보드로 복사됩니다. 이렇게 하고 나서 코덱스에 그냥 붙여넣으면 바로 올라가고요. 모델을 GPT 6.3 아스트라로 해 두고 확인해 보라고 요청을 하면 코덱스가 영상 확인 도구로 녹화된 영상과 소리를 분석합니다.</p><p>그리고는 어떤 내용이었는지를 이렇게 몇 초부터 몇 초 사이에 무슨 일이 있었는지 뭐가 문제였는지를 시간대별로 정리해서 응답합니다. 이렇게 해서 파악했다면 다음으로는 고쳐달라고 하면 되는 것이죠. 그렇게 해서 고쳐진 결과를 확인해 보니 잘 작동되네요. 지금 사용한 이 코각 레코더 앱에는 몇 가지 편의를 위한 설정들이 있는데요. 메뉴 막대 아이콘을 눌러 설정 창을 열어서 설정을 할 수 있고요. 몇 가지 중요한 살펴보면 일단 먼저 일반 탭에서 녹화가 끝날 때 클립보드에 자동으로 복사하는 기능을 켜고 끌 수 있습니다. 그리고 녹화하는 동안 메뉴 막대에 녹화 중인 시간을 보여 줄지 정할 수 있고요. 처음 맥을 켰을 때 자동으로 실행되게 할지도 설정해 둘 수 있습니다. 그리고 중요한 단축키 부분인데요. 기본은 컨트롤 옵션 커맨드 알로 되어 있는데 이거를 원하는 키 조합으로 바꿀 수 있습니다. 이렇게 정해 둔 단축키는 다른 어떤 앱에 포커스가 가 있는 상태에서도 그대로 동작해서 어디서든 바로 코깜 레코더의 기능을 쓸 수 있습니다.</p><p>다음으로 무엇보다 제가 만족하는 기능 중에 하나인데 녹화되는 영상의 품질을 정할 수 있습니다. 이 부분은 맥의 기본 녹화 기능을 사용할 때는 설정할 수 없던 부분인데요. 여기 녹화할 영상의 해상도와 영상 프레임 수를 정할 수 있습니다. 이게 아무래도 AI 가 처리하도록 해야 하는 부분이다 보니 영상이 과하게 커서는 좋을 게 없겠죠. 그래서 저는 이 부분을 1080p 에 초당 15 프레임으로 설정해 두고 씁니다. 또 AI 가 영상을 보고 파악을 할 때 사용자가 어떤 조작을 했는지도 알 수 있어야겠죠. 그래서 마우스로 어떤 조작들을 했지를 영상에 포함시킬 수 있습니다. 예를 들어 클릭하면 노란 동그라미와 함께 클릭이라는 글자가 뜨고 창을 끌면 지나간 길이 파란 선으로 그려지고 놓은 자리에는 초록색으로 드롭이라는 글자가 표시됩니다. 오른쪽 클릭도 같은 노란 표시로 보여 주고 스크롤을 하면 보라색 표시와 함께 방향까지 알려 줍니다. 이런 정보가 영상에 담기면 AI 가 상황을 파악하는데 더욱 도움이 될 수 있죠.</p><p>또 시스템 소리와 마이크도 같이 녹음할 수 있어서 소리가 나는 문제도 영상 하나로 전달할 수 있죠. 마이크를 켜 두면 녹화하면서 하는 설명까지 같이 담을 수 있고요. 그리고 녹화 탭 아래쪽에는 녹화하는 동안 누른 키보드 키를 화면에 글자로 띄워 주는 기능이 있는데요. 이 글자의 위치와 크기도 조절할 수 있습니다. 저는 이 부분은 개인적으로 상단바 부분에 나오게 하는게 화면을 가리지 않고 좋더라고요. 앞에서 본 녹화 영상에서 화면 맨 위쪽에 누른 키가 표시됐던게 바로 이 기능입니다. 영상을 받아서 이해를 해야 하는 AI 입장에서도 화면만 보고 어떤 키를 눌렀는지 바로 알 수 있죠. 실제로 글자 크기를 키우면 녹화 화면에 표시되는 그만큼 크게 나옵니다. 저장 탭에서는 영상을 저장할 위치를 정할 수 있습니다. 이 위치는 컨트롤, 옵션, 커맨드, F 단축키로 언제든지 폴더를 파인더로 열어 볼 수도 있죠. 남은 디스크 공간이 10GB 아래로 내려가면 녹화를 알아서 멈추게 할 수도 있습니다.</p><p>저는 저장 위치를 바탕 화면으로해 두어서 그동안 녹화한 파일들이 바탕 화면에 차곡차곡 쌓여 있습니다. 저는 사실 이 녹화 기능을 이 용도 외에도 상당히 많이 사용합니다. 영상을 만들다 보니 영상 클립을 준비할 때도 자주 사용하고요. 또 그 외 여러 기록 용도로도 많이 사용하는데요. 그냥 언제든 녹화 단축키만 누르면 녹화가 바로 시작이 되고 또 종료도 손쉽게 할 수 있어서 무척이나 편리하게 사용하고 있습니다. 이 기능이 이번 GPT 6.3 아스트라의 영상 이해 능력이 좋아지다 보니 여기서도 또 큰 쓸모가 만들어졌네요. 필요하신 분들께 도움이 되셨으면 좋겠고요. 이번 영상도 도움이 되셨다면 구독과 좋아요, 알람 설정 부탁드립니다. 코드 깎는 노인이었습니다. 감사합니다.</p></div></details>
+</section>
+</main>
+</div>
+</div>
+
+<footer><div class="wrap">
+  <div>原视频：<a href='https://youtu.be/JeUdBY3GJNM' target='_blank' rel='noopener'>비디오언더스탠딩 | 코드깎는 노인</a><br>拆解：rea-video · 整理：dogebi</div>
+  <div>数据引自视频旁白与画面文字，未经独立验证。<br>2026.12.17 · 快照</div>
+</div></footer>
+<script>window.LANG='zh';</script>
+<script src="../assets/theme.js" defer></script>
+</body>
+</html>
